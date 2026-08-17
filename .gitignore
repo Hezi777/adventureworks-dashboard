@@ -1,0 +1,25 @@
+# Power BI cached/temp files
+*.pbix.lock
+*.pbix.bak
+*.pbids          # connection files — may contain server names / credentials
+
+# Credentials and connection strings
+*.env
+*.env.*
+secrets.*
+credentials.*
+config.local.*
+connectionstrings.*
+
+# Duplicate / scratch files
+*- Copy.*
+*_backup.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.code-workspace

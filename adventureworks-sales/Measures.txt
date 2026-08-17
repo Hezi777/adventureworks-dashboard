@@ -1,0 +1,503 @@
+=== Customer Overview ===
+- Active Customers
+
+CALCULATE(
+    DISTINCTCOUNT(Sales[CustomerKey])
+)
+
+
+- Active Customers Sparkline
+
+VAR LineColour = "#118DFF"
+VAR FillTopColour = "#118DFF"
+VAR FillBottomColour = "transparent"
+
+VAR Defs = "<defs>
+    <linearGradient id='grad' x1='0' y1='0' x2='0' y2='1'>
+        <stop offset='0%' stop-color='" & FillTopColour & "' stop-opacity='0.9'/>
+        <stop offset='40%' stop-color='" & FillTopColour & "' stop-opacity='0.5'/>
+        <stop offset='100%' stop-color='" & FillBottomColour & "' stop-opacity='0.05'/>
+    </linearGradient>
+</defs>"
+
+-- Get distinct month list with alias
+VAR MonthList =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Start of Month]),
+        "Sales", CALCULATE([Active Customers])
+    )
+
+-- Axis boundaries
+VAR XMin = MINX(MonthList, 'Date'[Start of Month])
+VAR XMax = MAXX(MonthList, 'Date'[Start of Month])
+VAR XRange = DATEDIFF(XMin, XMax, DAY)
+VAR XFactor = IF(XRange = 0, 1, XRange)
+
+VAR YMin = MINX(MonthList, [Sales])
+VAR YMax = MAXX(MonthList, [Sales])
+VAR YRange = YMax - YMin
+VAR YFactor = IF(YRange = 0, 1, YRange)
+
+-- Create sparkline points
+VAR SparklineTable =
+    ADDCOLUMNS(
+        MonthList,
+        "X", INT(150 * DIVIDE(DATEDIFF(XMin, 'Date'[Start of Month], DAY), XFactor)),
+        "Y", INT(50 * DIVIDE([Sales] - YMin, YFactor))
+    )
+
+-- Build path string
+VAR Lines =
+    CONCATENATEX(SparklineTable, [X] & "," & 50 - [Y], " ", 'Date'[Start of Month])
+
+-- Final point (latest month)
+VAR LastSparkX = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [X])
+VAR LastSparkY = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [Y])
+
+-- SVG output
+VAR SVGImage =
+    "data:image/svg+xml;utf8," & 
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -7 164 64'>" &
+        Defs &
+        "<polyline fill='url(#grad)' fill-opacity='0.3' stroke='transparent' stroke-width='0' points='0 50 " & Lines & " 150 65 Z'/>" &
+        "<polyline fill='transparent' stroke='" & LineColour & "' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' points='" & Lines & "'/>" &
+    "</svg>"
+
+RETURN SVGImage
+
+- Customer Count
+
+DISTINCTCOUNT(Customer[CustomerKey])
+
+- Customer Share %
+
+DIVIDE(
+    [Customer Count],
+    CALCULATE([Customer Count], ALL('Customer'))
+)
+
+- First Order Date
+
+CALCULATE (
+    MIN ( 'Sales'[OrderDateKey] ),
+    FILTER (
+        ALL ( 'Sales' ),
+        'Sales'[CustomerKey] = MAX ( 'Sales'[CustomerKey] )
+    )
+)
+
+- Is Max Age Group by Customer Count
+
+IF (
+    [Customer Count] = 
+        CALCULATE (
+            MAXX (
+                VALUES(Customer[Age Group]),
+                [Customer Count]
+            ),
+            ALLSELECTED(Customer[Age Group])
+        ),
+    1,
+    0
+)
+
+
+- Is Top Customer
+IF(RANKX(ALL(Customer), [Total Sales]) = 1, 1, 0)
+
+
+- New Customers
+
+CALCULATE (
+    COUNTROWS ( 'Customer' ),
+    FILTER (
+        'Customer',
+        'Customer'[First Order Date] >= MIN ( 'Date'[Date] )
+        && 'Customer'[First Order Date] <= MAX ( 'Date'[Date] )
+    )
+)
+
+- New Customers LY
+
+VAR PrevStartDate =
+    MINX (
+        DATEADD ( 'Date'[Date], -1, YEAR ),
+        'Date'[Date]
+    )
+
+VAR PrevEndDate =
+    MAXX (
+        DATEADD ( 'Date'[Date], -1, YEAR ),
+        'Date'[Date]
+    )
+
+RETURN
+CALCULATE (
+    COUNTROWS ( 'Customer' ),
+    FILTER (
+        'Customer',
+        'Customer'[First Order Date] >= PrevStartDate &&
+        'Customer'[First Order Date] <= PrevEndDate
+    )
+)
+
+- New Customers Share %
+DIVIDE ( [New Customers], [Active Customers] )
+
+- New Customers Δ LY
+
+[New Customers] - 
+[New Customers LY]
+
+- New Customers Δ LY Icon
+
+IF (
+    [New Customers Δ LY] >= 0,
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▲",
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▼"
+)
+
+- Top Customer Sales
+
+CALCULATE(
+    [Total Sales],
+    TOPN(
+        1,
+        FILTER(
+            VALUES(Customer[Customer]),
+            Customer[Customer] <> "[Not Applicable]"
+                && NOT(ISBLANK(Customer[Customer]))
+        ),
+        [Total Sales]
+    )
+)
+
+- Top Customer Share %
+
+DIVIDE([Top Customer Sales], [Total Sales])
+
+
+=== Customer Revenue ===
+- Avg Revenue per Customer
+
+DIVIDE (
+    [Total Sales], 
+    [Active Customers]
+)
+
+- Avg Revenue per Customer LY
+
+CALCULATE (
+    [Avg Revenue per Customer],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+- Avg Revenue per Customer Δ LY
+
+DIVIDE([Avg Revenue per Customer] - [Avg Revenue per Customer LY], [Avg Revenue per Customer LY])
+
+- Avg Revenue per Customer Δ LY Icon
+
+IF (
+    [Avg Revenue per Customer Δ LY] >= 0,
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▲",
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▼"
+)
+
+
+=== Order Metrics ===
+- Average Order Value
+[Total Sales] / [Order Count]
+
+- Order Count
+COUNTROWS(Sales)
+
+- Order Count Sparkline
+
+VAR LineColour = "#118DFF"
+VAR FillTopColour = "#118DFF"
+VAR FillBottomColour = "transparent"
+
+VAR Defs = "<defs>
+    <linearGradient id='grad' x1='0' y1='0' x2='0' y2='1'>
+        <stop offset='0%' stop-color='" & FillTopColour & "' stop-opacity='0.9'/>
+        <stop offset='40%' stop-color='" & FillTopColour & "' stop-opacity='0.5'/>
+        <stop offset='100%' stop-color='" & FillBottomColour & "' stop-opacity='0.05'/>
+    </linearGradient>
+</defs>"
+
+-- Get distinct month list with alias
+VAR MonthList =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Start of Month]),
+        "Sales", CALCULATE([Order Count])
+    )
+
+-- Axis boundaries
+VAR XMin = MINX(MonthList, 'Date'[Start of Month])
+VAR XMax = MAXX(MonthList, 'Date'[Start of Month])
+VAR XRange = DATEDIFF(XMin, XMax, DAY)
+VAR XFactor = IF(XRange = 0, 1, XRange)
+
+VAR YMin = MINX(MonthList, [Sales])
+VAR YMax = MAXX(MonthList, [Sales])
+VAR YRange = YMax - YMin
+VAR YFactor = IF(YRange = 0, 1, YRange)
+
+-- Create sparkline points
+VAR SparklineTable =
+    ADDCOLUMNS(
+        MonthList,
+        "X", INT(150 * DIVIDE(DATEDIFF(XMin, 'Date'[Start of Month], DAY), XFactor)),
+        "Y", INT(50 * DIVIDE([Sales] - YMin, YFactor))
+    )
+
+-- Build path string
+VAR Lines =
+    CONCATENATEX(SparklineTable, [X] & "," & 50 - [Y], " ", 'Date'[Start of Month])
+
+-- Final point (latest month)
+VAR LastSparkX = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [X])
+VAR LastSparkY = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [Y])
+
+-- SVG output
+VAR SVGImage =
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -7 164 64'>" &
+        Defs &
+        "<polyline fill='url(#grad)' fill-opacity='0.3' stroke='transparent' stroke-width='0' points='0 50 " & Lines & " 150 65 Z'/>" &
+        "<polyline fill='transparent' stroke='" & LineColour & "' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' points='" & Lines & "'/>" &
+    "</svg>"  -- no circle here
+
+RETURN SVGImage
+
+
+- Orders per Customer
+
+DIVIDE (
+    [Order Count],
+    [Active Customers]
+)
+
+- Orders per Customer Sparkline
+
+VAR LineColour = "#118DFF"
+VAR FillTopColour = "#118DFF"
+VAR FillBottomColour = "transparent"
+
+VAR Defs = "<defs>
+    <linearGradient id='grad' x1='0' y1='0' x2='0' y2='1'>
+        <stop offset='0%' stop-color='" & FillTopColour & "' stop-opacity='0.9'/>
+        <stop offset='40%' stop-color='" & FillTopColour & "' stop-opacity='0.5'/>
+        <stop offset='100%' stop-color='" & FillBottomColour & "' stop-opacity='0.05'/>
+    </linearGradient>
+</defs>"
+
+-- Get distinct month list with alias
+VAR MonthList =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Start of Month]),
+        "Sales", CALCULATE([Orders per Customer])
+    )
+
+-- Axis boundaries
+VAR XMin = MINX(MonthList, 'Date'[Start of Month])
+VAR XMax = MAXX(MonthList, 'Date'[Start of Month])
+VAR XRange = DATEDIFF(XMin, XMax, DAY)
+VAR XFactor = IF(XRange = 0, 1, XRange)
+
+VAR YMin = MINX(MonthList, [Sales])
+VAR YMax = MAXX(MonthList, [Sales])
+VAR YRange = YMax - YMin
+VAR YFactor = IF(YRange = 0, 1, YRange)
+
+-- Create sparkline points
+VAR SparklineTable =
+    ADDCOLUMNS(
+        MonthList,
+        "X", INT(150 * DIVIDE(DATEDIFF(XMin, 'Date'[Start of Month], DAY), XFactor)),
+        "Y", INT(50 * DIVIDE([Sales] - YMin, YFactor))
+    )
+
+-- Build path string
+VAR Lines =
+    CONCATENATEX(SparklineTable, [X] & "," & 50 - [Y], " ", 'Date'[Start of Month])
+
+-- Final point (latest month)
+VAR LastSparkX = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [X])
+VAR LastSparkY = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [Y])
+
+-- SVG output
+VAR SVGImage =
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -7 164 64'>" &
+        Defs &
+        "<polyline fill='url(#grad)' fill-opacity='0.3' stroke='transparent' stroke-width='0' points='0 50 " & Lines & " 150 65 Z'/>" &
+        "<polyline fill='transparent' stroke='" & LineColour & "' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' points='" & Lines & "'/>" &
+    "</svg>"  -- no circle here
+
+RETURN SVGImage
+
+
+=== Other ===
+- Constant One
+
+1
+
+- Empty Sparkline
+
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'></svg>"
+
+- Placeholder Label
+BLANK()
+
+
+=== Profit Metrics ===
+- Gross Profit Margin %
+
+DIVIDE ( [Total Profit], [Total Sales] )
+
+
+- Profit Margin %
+DIVIDE ( [Total Profit], [Total Sales] )
+
+
+- Total Profit
+
+SUM ( Sales[Sales Amount] ) - SUM ( Sales[Total Product Cost] )
+
+
+- Total Profit Δ LY
+
+[Total Profit] - CALCULATE (
+    [Total Profit],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+- Total Profit Δ LY Icon
+
+IF (
+    [Total Profit Δ LY] >= 0,
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▲",
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▼"
+)
+
+
+=== Sales Performance ===
+- Sales Growth %
+
+DIVIDE (
+    [Total Sales] - [Total Sales LY],
+    [Total Sales LY]
+)
+
+
+- Sales Growth LY %
+
+CALCULATE (
+    [Sales Growth %],               
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+- Sales Growth Δ LY
+
+[Sales Growth %] - 
+CALCULATE ( [Sales Growth %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+- Sales Growth Δ LY Icon
+
+IF (
+    [Sales Growth Δ LY] >= 0,
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▲",
+    REPT( UNICHAR(8207) & UNICHAR(8207) & UNICHAR(8206) & UNICHAR(8206), 2 ) & "▼"
+)
+
+- Total Sales
+SUM(Sales[Sales Amount])
+
+- Total Sales LY
+
+CALCULATE (
+    [Total Sales], 
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+
+- Total Sales Sparkline
+
+VAR LineColour = "#118DFF"
+VAR FillTopColour = "#118DFF"
+VAR FillBottomColour = "transparent"
+
+VAR Defs = "<defs>
+    <linearGradient id='grad' x1='0' y1='0' x2='0' y2='1'>
+        <stop offset='0%' stop-color='" & FillTopColour & "' stop-opacity='0.9'/>
+        <stop offset='40%' stop-color='" & FillTopColour & "' stop-opacity='0.5'/>
+        <stop offset='100%' stop-color='" & FillBottomColour & "' stop-opacity='0.05'/>
+    </linearGradient>
+</defs>"
+
+-- Get distinct month list with alias
+VAR MonthList =
+    ADDCOLUMNS(
+        SUMMARIZE('Date', 'Date'[Start of Month]),
+        "Sales", CALCULATE([Total Sales])
+    )
+
+-- Axis boundaries
+VAR XMin = MINX(MonthList, 'Date'[Start of Month])
+VAR XMax = MAXX(MonthList, 'Date'[Start of Month])
+VAR XRange = DATEDIFF(XMin, XMax, DAY)
+VAR XFactor = IF(XRange = 0, 1, XRange)
+
+VAR YMin = MINX(MonthList, [Sales])
+VAR YMax = MAXX(MonthList, [Sales])
+VAR YRange = YMax - YMin
+VAR YFactor = IF(YRange = 0, 1, YRange)
+
+-- Create sparkline points
+VAR SparklineTable =
+    ADDCOLUMNS(
+        MonthList,
+        "X", INT(160 * DIVIDE(DATEDIFF(XMin, 'Date'[Start of Month], DAY), XFactor)),
+        "Y", INT(100 * DIVIDE([Sales] - YMin, YFactor))
+    )
+
+-- Build path string
+VAR Lines =
+    CONCATENATEX(SparklineTable, [X] & "," & 100 - [Y], " ", 'Date'[Start of Month])
+
+-- Final point (latest month)
+VAR LastSparkX = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [X])
+VAR LastSparkY = MAXX(FILTER(SparklineTable, 'Date'[Start of Month] = XMax), [Y])
+
+-- SVG output
+VAR SVGImage =
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'>" &
+        Defs &
+        "<g transform='translate(10,40)'>" &  // centers 160x100 inside 180x180
+            "<polyline fill='url(#grad)' fill-opacity='0.3' stroke='transparent' stroke-width='0' points='0 100 " & Lines & " 160 115 Z'/>" &
+            "<polyline fill='transparent' stroke='" & LineColour & "' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' points='" & Lines & "'/>" &
+        "</g>" &
+    "</svg>"
+
+RETURN SVGImage
+
+
+
+=== Top Entities ===
+- Top Product
+
+CALCULATE(
+    SELECTEDVALUE('Product'[Product]),
+    TOPN(
+        1,
+        VALUES('Product'[Product]),
+        [Total Sales],
+        DESC
+    )
+)
+
+
+
