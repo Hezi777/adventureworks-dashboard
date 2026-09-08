@@ -1,130 +1,57 @@
-# 📊 Power BI Practice Dashboards
+<a id="readme-top"></a>
 
-A collection of Power BI reports built against publicly available sample datasets, used for practising data modelling, DAX, and dashboard design.
+<h1 align="center">
+  <b>AdventureWorks Dashboard</b>
+</h1>
 
----
-
-## 📁 Repository Structure
-
-```
-.
-├── adventureworks-sales/
-│   ├── AdventureWorks_Sales_Insights.pbix   ← Main report file
-│   ├── AdventureWorks_Theme.json            ← Custom colour theme
-│   ├── Measures.txt                         ← All DAX measures (reference)
-│   ├── Conditional_Formatting_Colors.txt
-│   ├── data/
-│   │   ├── AdventureWorks_Sales.xlsx        ← Core sales data
-│   │   └── Budget.xlsx                      ← Budget targets
-│   ├── backgrounds/
-│   │   ├── background.png
-│   │   └── logo.png
-│   ├── nav-bar/                             ← Custom SVG nav icons
-│   └── screenshots/
-│       ├── overview.png
-│       └── customer_insights.png
-└── README.md
-```
-
----
-
-## 📈 AdventureWorks Sales
-
-<p align="left">
-  <img src="adventureworks-sales/backgrounds/logo.png" alt="AdventureWorks Logo" height="60"/>
+<p align="center">
+  A Power BI sales report and semantic model over the AdventureWorks sample dataset, published as a Power BI Project (PBIP) so the model can be read and reviewed as text.
 </p>
 
-A multi-page sales analytics dashboard built on the AdventureWorks sample dataset. Covers revenue performance, customer behaviour, product analysis, and time intelligence.
-
-### Dashboard Pages
-
-| Page | Description |
-|------|-------------|
-| Overview | Total sales, profit, orders, and return rate KPIs with sparklines |
-| Customer Insights | Active customers, new vs. returning, avg. revenue per customer |
-| Product Insights | Top products by revenue, profit margin, and return rate |
-| Time Trends | Month-over-month and year-over-year revenue comparisons |
-| Geo | Sales by region / territory map |
-
-### Screenshots
-
-**Overview**
-![Overview](adventureworks-sales/screenshots/overview.png)
-
-**Customer Insights**
-![Customer Insights](adventureworks-sales/screenshots/customer_insights.png)
-
-### Key DAX Measures
-
-**Sales Performance**
-```dax
-Total Sales = SUM(Sales[Sales Amount])
-
-Total Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
-
-Sales Growth % = DIVIDE([Total Sales] - [Total Sales LY], [Total Sales LY])
-```
-
-**Profit**
-```dax
-Total Profit = SUM(Sales[Sales Amount]) - SUM(Sales[Total Product Cost])
-
-Gross Profit Margin % = DIVIDE([Total Profit], [Total Sales])
-```
-
-**Customers**
-```dax
-Active Customers = CALCULATE(DISTINCTCOUNT(Sales[CustomerKey]))
-
-New Customers =
-CALCULATE(
-    COUNTROWS('Customer'),
-    FILTER(
-        'Customer',
-        'Customer'[First Order Date] >= MIN('Date'[Date])
-            && 'Customer'[First Order Date] <= MAX('Date'[Date])
-    )
-)
-
-Avg Revenue per Customer = DIVIDE([Total Sales], [Active Customers])
-```
-
-> All measures are documented in full in [`adventureworks-sales/Measures.txt`](adventureworks-sales/Measures.txt).
-
-### Data Sources
-
-| File | Description |
-|------|-------------|
-| `data/AdventureWorks_Sales.xlsx` | Sales transactions, products, customers, territories, returns |
-| `data/Budget.xlsx` | Monthly budget targets by product category |
-
-All data is the publicly available [AdventureWorks sample dataset](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) from Microsoft. No real or proprietary data is included.
+<p align="center">
+  <a href="https://powerbi.microsoft.com"><img src="https://img.shields.io/badge/Power_BI-Desktop-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" /></a>
+  <a href="https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview"><img src="https://img.shields.io/badge/TMDL-semantic_model-0078D4?style=for-the-badge" alt="TMDL" /></a>
+  <a href="https://learn.microsoft.com/en-us/dax/"><img src="https://img.shields.io/badge/DAX-46_measures-107C10?style=for-the-badge" alt="DAX" /></a>
+  <a href="https://learn.microsoft.com/en-us/powerquery-m/"><img src="https://img.shields.io/badge/Power_Query-M-742774?style=for-the-badge" alt="Power Query M" /></a>
+</p>
 
 ---
 
-## ⚙️ Setup
+## What this is
 
-1. **Clone this repo**
-   ```bash
-   git clone https://github.com/Hezi777/powerbi-practice-dashboards.git
-   ```
+A single-fact star schema over 121,253 AdventureWorks order lines and $109.8M of revenue, with a five page report on top of it.
 
-2. **Open the report**
-   - Open `adventureworks-sales/AdventureWorks_Sales_Insights.pbix` in Power BI Desktop.
+The model is committed as TMDL, not as a `.pbix`. That means the tables, relationships, Power Query steps and all 46 DAX measures are plain text files you can read in the browser without opening Power BI.
 
-3. **Reconnect the data source** *(if prompted)*
-   - Go to **Home → Transform Data → Data Source Settings**
-   - Update the path to point to `adventureworks-sales/data/AdventureWorks_Sales.xlsx` and `Budget.xlsx`.
-   - Click **Refresh**.
+Start here:
 
----
+| Document | What it covers |
+|---|---|
+| [`adventureworks-sales/README.md`](adventureworks-sales/README.md) | Project overview, data sources, report pages, how to open it |
+| [`docs/model.md`](adventureworks-sales/docs/model.md) | ERD, relationships, design decisions, known weaknesses |
+| [`docs/data-dictionary.md`](adventureworks-sales/docs/data-dictionary.md) | Every table and column |
+| [`docs/measures.md`](adventureworks-sales/docs/measures.md) | All 46 measures with their DAX |
 
-## 👤 Author
+## The short version
 
-Hen Zrihen
+The report was built in mid 2025 while moving from QlikSense to Power BI, with most of the effort on the interface: custom SVG navigation, inline sparkline measures, KPI cards with year over year deltas.
 
----
+It was rebuilt in September 2026 to bring the model up to the same standard. The rebuild found that the original Power Query filtered `CustomerKey = -1`, which maps exactly onto the Reseller sales channel. The model was discarding 60,855 of 121,253 rows and $80.5M of revenue, and reporting the remaining $29.4M as total sales.
 
-## 📄 License
+| Channel | Rows | Sales Amount |
+|---|---|---|
+| Internet | 60,398 | $29,358,677 |
+| Reseller | 60,855 | $80,450,597 |
+| **Total** | **121,253** | **$109,809,274** |
 
-This project is licensed under the MIT License.
+Channel is now an explicit dimension, so scoping a page to one channel is a visible filter rather than a hidden step in Power Query. The full account is in [`docs/model.md`](adventureworks-sales/docs/model.md#the-reseller-problem).
+
+## Repository layout
+
+```
+adventureworks-sales/     The Power BI project, model, data and docs
+  docs/                   Modelling rationale, data dictionary, measures
+README.md                 You are here
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
