@@ -1,212 +1,124 @@
+/// Date dimension generated in Power Query. Marked as a date table. Range is derived from the Sales fact.
 table Date
-	lineageTag: 23182058-c378-4bd4-8219-d3a2e18f4f11
+	lineageTag: 51d45e78-52ba-4f26-a965-205ccf358f74
 	dataCategory: Time
 
+	/// Integer date key in yyyymmdd form. Joins to Sales on OrderDateKey.
 	column DateKey
 		dataType: int64
+		isHidden
 		formatString: 0
-		lineageTag: 406d976a-f36a-47b2-8eea-5c8b36ec62c1
+		lineageTag: c2b1cb97-02c3-4a03-8904-288d0ad07187
 		summarizeBy: none
 		sourceColumn: DateKey
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Calendar date. Primary key of the date table.
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: dd/mm/yyyy
-		lineageTag: 2b628904-80be-49c5-bcdc-a773e8b11e3f
+		lineageTag: 8f3572f3-79d3-49d1-8842-10f6ac4db48f
 		summarizeBy: none
 		sourceColumn: Date
 
-		changedProperty = DataType
-
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
-		annotation PBI_FormatHint = {"isDateTimeCustom":true}
-
-	column 'Fiscal Year'
+	/// Calendar quarter, Q1 to Q4. Calendar, not fiscal.
+	column Quarter
 		dataType: string
-		lineageTag: 3222a226-0763-4129-ba50-efbb1e12a866
+		lineageTag: cf309ce0-825d-436d-a74a-6914d29dba35
 		summarizeBy: none
-		sourceColumn: Fiscal Year
+		sourceColumn: Quarter
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column 'Fiscal Quarter'
-		dataType: string
-		lineageTag: a3edc95a-64bb-4bb0-b7a0-02f1b5d00514
-		summarizeBy: none
-		sourceColumn: Fiscal Quarter
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Full Date'
-		dataType: dateTime
-		formatString: Long Date
-		lineageTag: f6db6ca0-2293-41d7-a095-d7ec8b027cc4
-		summarizeBy: none
-		sourceColumn: Full Date
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
+	/// Integer month key in yyyymm form.
 	column MonthKey
 		dataType: int64
+		isHidden
 		formatString: 0
-		lineageTag: 0bc95c7f-ed79-4789-b8f7-9e139af7d220
-		summarizeBy: count
+		lineageTag: 4e3c71c1-dad2-4f81-92f3-766a2281a9d6
+		summarizeBy: none
 		sourceColumn: MonthKey
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column Year = YEAR('Date'[Date])
+	/// Calendar year.
+	column Year = YEAR ( 'Date'[Date] )
 		formatString: 0
-		lineageTag: b669bb26-dc1d-48b6-8933-4b17888bfe00
-		summarizeBy: sum
+		lineageTag: ef03b42f-a2d6-4f52-ab85-a228a3a8a3aa
+		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column Month = FORMAT('Date'[Date], "MMM")
-		dataType: string
-		lineageTag: 09d6c463-2046-4383-a96e-6415d66c5bf7
+	/// Short month name, sorted by MonthNumber.
+	column Month = FORMAT ( 'Date'[Date], "MMM" )
+		lineageTag: 65760d4c-81f4-4194-8f31-3a14585b93ad
 		summarizeBy: none
 		sortByColumn: MonthNumber
 
-		changedProperty = DataType
+		annotation SummarizationSetBy = User
 
-		changedProperty = SortByColumn
-
-		annotation SummarizationSetBy = Automatic
-
-	column MonthNumber = ```
-			MONTH('Date'[Date])
-			
-			```
+	/// Month number 1 to 12. Sort column for Month.
+	column MonthNumber = MONTH ( 'Date'[Date] )
+		isHidden
 		formatString: 0
-		lineageTag: 841de391-d971-4aaf-8635-18b50feb3757
-		summarizeBy: sum
+		lineageTag: a9f1bde9-f114-4d67-9058-22acaca08766
+		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column 'Start of Month' = ```
-			DATE(YEAR('Date'[Date]), MONTH('Date'[Date]), 1)
-			
-			```
+	/// First day of the month. Used by the sparkline measures.
+	column 'Start of Month' = DATE ( YEAR ( 'Date'[Date] ), MONTH ( 'Date'[Date] ), 1 )
 		formatString: dd/mm/yyyy
-		lineageTag: cedfa72e-9e53-42ed-b81f-9806fea918db
+		lineageTag: 052bb19b-bd4d-46b7-9fa9-f88c73fded1a
 		summarizeBy: none
 
-		changedProperty = DataType
+		annotation SummarizationSetBy = User
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
-		annotation PBI_FormatHint = {"isDateTimeCustom":true}
-
-	column 'Month Year'
-		dataType: dateTime
-		formatString: Long Date
-		lineageTag: cf6124f8-71e3-4583-b394-a756910fd823
-		summarizeBy: none
-		sourceColumn: Month Year
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
-	column 'Day Of Week Number' = WEEKDAY([Date], 2)
+	/// Day of week 1 to 7, Monday first. Sort column for Day Of Week Name.
+	column 'Day Of Week Number' = WEEKDAY ( 'Date'[Date], 2 )
+		isHidden
 		formatString: 0
-		lineageTag: a1f56097-d368-4f92-8650-f4b9831971e9
+		lineageTag: cd7c7150-6303-4295-abc0-9189a73eac13
 		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column 'Day Of Week Name' = FORMAT([Date], "dddd")
-		lineageTag: 5bb61dd3-164c-4a1f-80c0-8748d8c80d77
+	/// Day name, sorted by Day Of Week Number.
+	column 'Day Of Week Name' = FORMAT ( 'Date'[Date], "dddd" )
+		lineageTag: 32edbc5c-3275-4567-92de-95de88ecdcb5
 		summarizeBy: none
 		sortByColumn: 'Day Of Week Number'
 
-		changedProperty = SortByColumn
+		annotation SummarizationSetBy = User
 
-		annotation SummarizationSetBy = Automatic
-
-	column 'Week Of Year' = WEEKNUM([Date], 2)
+	/// ISO-style week number, Monday first.
+	column 'Week Of Year' = WEEKNUM ( 'Date'[Date], 2 )
 		formatString: 0
-		lineageTag: 65b3fcdf-79f4-4fe6-9161-ae627cca1c49
+		lineageTag: de43d25d-64ac-4548-896b-88176ea7875a
 		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
-
+		annotation SummarizationSetBy = User
 	partition Date = m
 		mode: import
 		source =
-				let
-				    // -----------------------------------------------------------
-				    // 1.  Define the date range you want in the model
-				    // -----------------------------------------------------------
-				    StartDate   = #date(2017, 1, 1),
-				    EndDate     = #date(2020, 12, 31),
-				
-				    // -----------------------------------------------------------
-				    // 2.  Build a list with one value per day in the range
-				    // -----------------------------------------------------------
-				    DateList    = List.Dates(
-				                    StartDate,
-				                    Duration.Days(EndDate - StartDate) + 1,
-				                    #duration(1, 0, 0, 0)          // step = 1 day
-				                  ),
-				
-				    // -----------------------------------------------------------
-				    // 3.  Turn that list into a table with a single [Date] column
-				    // -----------------------------------------------------------
-				    ToTable     = Table.FromList(
-				                    DateList,
-				                    Splitter.SplitByNothing(),
-				                    {"Date"}
-				                  ),
-				
-				    // -----------------------------------------------------------
-				    // 4.  Add the columns your model expects
-				    // -----------------------------------------------------------
-				    AddColumns = Table.AddColumn(ToTable, "DateKey",
-				                    each Number.From(
-				                           Date.ToText([Date], "yyyyMMdd")
-				                         ),
-				                    Int64.Type),
-				
-				    AddFY       = Table.AddColumn(AddColumns, "Fiscal Year",
-				                    each Text.From(Date.Year([Date])), type text),
-				
-				    AddFQ       = Table.AddColumn(AddFY, "Fiscal Quarter",
-				                    each "Q" & Number.ToText(Date.QuarterOfYear([Date])), type text),
-				
-				    AddMonthYr  = Table.AddColumn(AddFQ, "Month Year",
-				                    each Date.StartOfMonth([Date]), type date),
-				
-				    AddFullDate = Table.AddColumn(AddMonthYr, "Full Date",
-				                    each [Date], type date),
-				
-				    AddMonthKey = Table.AddColumn(AddFullDate, "MonthKey",
-				                    each Number.From(Date.ToText([Date], "yyyyMM")), Int64.Type),
-				
-				    // -----------------------------------------------------------
-				    // 5.  Set final column order / types if you like
-				    // -----------------------------------------------------------
-				    FinalTable  = Table.ReorderColumns(
-				                    AddMonthKey,
-				                    {"DateKey","Date",
-				                     "Fiscal Year","Fiscal Quarter",
-				                     "Month Year","Full Date","MonthKey"}
-				                  )
-				in
-				    FinalTable
+			let
+			    MinYear = Date.Year(List.Min(Sales[OrderDate])),
+			    MaxYear = Date.Year(List.Max(Sales[OrderDate])),
+			    StartDate = #date(MinYear, 1, 1),
+			    EndDate = #date(MaxYear, 12, 31),
+			    DateList = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+			    ToTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+			    TypeDate = Table.TransformColumnTypes(ToTable, {{"Date", type date}}),
+			    AddDateKey = Table.AddColumn(TypeDate, "DateKey", each Number.From(Date.ToText([Date], "yyyyMMdd")), Int64.Type),
+			    AddQuarter = Table.AddColumn(AddDateKey, "Quarter", each "Q" & Number.ToText(Date.QuarterOfYear([Date])), type text),
+			    AddMonthKey = Table.AddColumn(AddQuarter, "MonthKey", each Number.From(Date.ToText([Date], "yyyyMM")), Int64.Type)
+			in
+			    AddMonthKey
 
 	annotation PBI_ResultType = Table
-
-	annotation PBI_NavigationStepName = Navigation
-

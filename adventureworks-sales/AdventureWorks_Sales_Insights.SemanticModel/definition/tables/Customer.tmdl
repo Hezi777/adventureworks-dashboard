@@ -1,121 +1,115 @@
+/// Customer dimension. Keeps the -1 [Not Applicable] unknown member so Reseller sales retain a valid join.
 table Customer
-	lineageTag: 802ebb35-9111-4f85-b1d8-a12865634b23
+	lineageTag: 1495731f-6089-495e-9877-2e359397e3b1
 
+	/// Surrogate key. -1 is the unknown member used by Reseller sales.
 	column CustomerKey
 		dataType: int64
+		isHidden
 		formatString: 0
-		lineageTag: 27dc6861-593e-400f-b070-286a4ee98ff3
+		lineageTag: 2f296f0c-92be-483a-9c7b-fdae6c83de15
 		summarizeBy: none
 		sourceColumn: CustomerKey
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Business identifier from the source system.
 	column 'Customer ID'
 		dataType: string
-		lineageTag: 52d8edd9-8650-4e85-87d9-208c20705f94
+		lineageTag: 72f5ad1a-92ba-4c73-a2a8-3a2c956d3a16
 		summarizeBy: none
 		sourceColumn: Customer ID
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Customer full name.
 	column Customer
 		dataType: string
-		lineageTag: 083d8393-9dbf-4dc3-937e-cd45fab8680c
+		lineageTag: 3adfb2bd-d527-42d3-b34a-954b79d50ef4
 		summarizeBy: none
 		sourceColumn: Customer
 
-		changedProperty = SortByColumn
+		annotation SummarizationSetBy = User
 
-		annotation SummarizationSetBy = Automatic
-
+	/// Customer city.
 	column City
 		dataType: string
-		lineageTag: e491c312-a3cf-4ee3-b65c-576600b93c77
+		lineageTag: 8f9eda23-2b3c-40b8-a3aa-7eaf3720a860
 		summarizeBy: none
 		sourceColumn: City
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column State-Province
+	/// Customer state or province.
+	column 'State-Province'
 		dataType: string
-		lineageTag: feeae973-8a68-4012-b9a9-5ece13ff6091
+		lineageTag: c4f574aa-152e-4bd8-a597-5da499b988e8
 		summarizeBy: none
 		sourceColumn: State-Province
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column Country-Region
+	/// Customer country or region.
+	column 'Country-Region'
 		dataType: string
-		lineageTag: 6fe67703-5dd5-4ec4-a319-e688a50a3ae5
+		lineageTag: a1b7275b-85f0-42ae-a27a-59a06a35eefa
 		summarizeBy: none
 		sourceColumn: Country-Region
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Customer postal code.
 	column 'Postal Code'
 		dataType: string
-		lineageTag: b4faa6e2-8977-4186-8c8c-921694ec597b
+		lineageTag: 4929304f-9129-4c7f-8ecd-d3dba6fd7256
 		summarizeBy: none
 		sourceColumn: Postal Code
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column 'First Order Date' =
-			
-			CALCULATE (
-			    MIN ( 'Date'[Date] ),
-			    FILTER (
-			        'Sales',
-			        'Sales'[CustomerKey] = 'Customer'[CustomerKey]
-			    )
-			)
-		formatString: Short Date
-		lineageTag: d3d6738f-fec2-4adb-a8dd-e81771f8d3e4
-		summarizeBy: none
-
-		variation Variation
-			isDefault
-			relationship: a002144a-fa1d-4ccc-9263-95500c165215
-			defaultHierarchy: LocalDateTable_c5e72cfa-7f85-4cff-a195-ed4b113f32bd.'Date Hierarchy'
-
-		annotation SummarizationSetBy = Automatic
-
+	/// Added to the source workbook for demographic analysis. Not present in stock AdventureWorks.
 	column Gender
 		dataType: string
-		lineageTag: 64c123f4-f4ca-4a55-a589-031634ecb14c
+		lineageTag: 00dc5bbf-c591-406e-823b-9721b719b895
 		summarizeBy: none
 		sourceColumn: Gender
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Added to the source workbook for demographic analysis. Not present in stock AdventureWorks.
 	column Age
-		dataType: string
-		lineageTag: d26cc04c-08f8-4ba3-b9f5-12ea8ae34f61
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b06c796-6ca8-4cf1-a64f-6af6289a6573
 		summarizeBy: none
 		sourceColumn: Age
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Banded age. Added to the source workbook. Not present in stock AdventureWorks.
 	column 'Age Group'
 		dataType: string
-		lineageTag: 9a45c56c-a30d-46c6-a3eb-e74bfc2fe3c5
+		lineageTag: 99a95209-9570-4647-85d7-e197ea3d5fa4
 		summarizeBy: none
 		sourceColumn: Age Group
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Date of the first order placed by this customer. Drives the New versus Returning split.
+	column 'First Order Date' = CALCULATE ( MIN ( 'Sales'[OrderDate] ), ALLEXCEPT ( 'Customer', 'Customer'[CustomerKey] ) )
+		formatString: Short Date
+		lineageTag: 8c21cdb9-b4d4-421b-bf18-3de470a418ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
 	partition Customer = m
 		mode: import
 		source =
-				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Hen\Documents\Projects\PowerBI\AdventureWorks Sales\AdventureWorks Sales.xlsx"), null, true),
-				    Customer_Table = Source{[Item="Customer",Kind="Table"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(Customer_Table,{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}}),
-				    #"Removed Top Rows" = Table.Skip(#"Changed Type",1)
-				in
-				    #"Removed Top Rows"
+			let
+			    Source = Excel.Workbook(File.Contents(DataFolder & "\AdventureWorks_Sales.xlsx"), null, true),
+			    CustomerTable = Source{[Item="Customer",Kind="Table"]}[Data],
+			    ChangedType = Table.TransformColumnTypes(CustomerTable,{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"Age Group", type text}})
+			in
+			    ChangedType
 
 	annotation PBI_ResultType = Table
-
-	annotation PBI_NavigationStepName = Navigation
-

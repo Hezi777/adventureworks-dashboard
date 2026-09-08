@@ -1,31 +1,29 @@
-relationship AutoDetected_8dfb009e-edbd-4a9a-9dbd-64b168a44704
+relationship rel_Sales_Customer
 	fromColumn: Sales.CustomerKey
 	toColumn: Customer.CustomerKey
 
-relationship AutoDetected_187a48fb-b0e8-4e4f-8da4-90fdbe9cc1ec
+relationship rel_Sales_Product
 	fromColumn: Sales.ProductKey
 	toColumn: Product.ProductKey
 
-relationship AutoDetected_3735723a-c140-4aa2-abed-5512650b51b4
+relationship rel_Sales_SalesTerritory
 	fromColumn: Sales.SalesTerritoryKey
 	toColumn: SalesTerritory.SalesTerritoryKey
 
-relationship 2ab10634-5c03-4c20-b31d-6b53a3ea4fa3
-	joinOnDateBehavior: datePartOnly
-	fromColumn: MonthTable.StartOfMonth
-	toColumn: LocalDateTable_c2786e04-698c-4797-a10e-41e82064dd89.Date
+relationship rel_Sales_Reseller
+	fromColumn: Sales.ResellerKey
+	toColumn: Reseller.ResellerKey
 
-relationship 6f2584fa-99c9-4046-a35b-205cc0f7a2ac
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Sales.OrderDate
-	toColumn: LocalDateTable_07ac1d70-5b8a-41ab-bbaf-0c907eeefcd8.Date
-
-relationship d055aa6a-42ae-9314-4ad7-00305f0e21bd
+relationship rel_Sales_OrderDate
 	fromColumn: Sales.OrderDateKey
 	toColumn: Date.DateKey
 
-relationship a002144a-fa1d-4ccc-9263-95500c165215
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Customer.'First Order Date'
-	toColumn: LocalDateTable_c5e72cfa-7f85-4cff-a195-ed4b113f32bd.Date
+relationship rel_Sales_DueDate
+	isActive: false
+	fromColumn: Sales.DueDateKey
+	toColumn: Date.DateKey
 
+relationship rel_Sales_ShipDate
+	isActive: false
+	fromColumn: Sales.ShipDateKey
+	toColumn: Date.DateKey

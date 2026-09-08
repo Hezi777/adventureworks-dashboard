@@ -1,51 +1,53 @@
+/// Sales territory dimension. Column names corrected to remove trailing spaces.
 table SalesTerritory
-	lineageTag: 00603cee-5fd2-4eae-9fe5-09f956048451
+	lineageTag: 336d6616-f632-4ab4-9ef9-f4b270e99487
 
+	/// Surrogate key.
 	column SalesTerritoryKey
 		dataType: int64
+		isHidden
 		formatString: 0
-		lineageTag: b340509a-b66f-478d-a817-277897e7a84b
+		lineageTag: 4a9f8a0e-fe09-4be2-9062-c0c3b0b97fdf
 		summarizeBy: none
 		sourceColumn: SalesTerritoryKey
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Territory name, for example Northwest.
 	column SalesTerritory
 		dataType: string
-		lineageTag: f1489f3f-3123-4e6d-be18-b6be3d9bf6cc
+		lineageTag: 069cfc72-bb0b-4e73-aa4b-0269b31ea995
 		summarizeBy: none
 		sourceColumn: SalesTerritory
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column 'SalesCountry '
+	/// Country the territory sits in.
+	column SalesCountry
 		dataType: string
-		lineageTag: 20df15b6-4b81-4d23-92df-7e1f099e9241
+		lineageTag: 558130f0-9fd4-4230-889e-32d3df29e0f1
 		summarizeBy: none
-		sourceColumn: "SalesCountry "
+		sourceColumn: SalesCountry
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-	column 'SalesRegion '
+	/// Region grouping, for example North America.
+	column SalesRegion
 		dataType: string
-		lineageTag: a773f96e-1bd0-4a94-8194-56db1513786e
+		lineageTag: fdb7dc45-84bd-4934-873b-62cb7b847995
 		summarizeBy: none
-		sourceColumn: "SalesRegion "
+		sourceColumn: SalesRegion
 
-		annotation SummarizationSetBy = Automatic
-
+		annotation SummarizationSetBy = User
 	partition SalesTerritory = m
 		mode: import
 		source =
-				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Hen\Documents\Projects\PowerBI\AdventureWorks Sales\AdventureWorks Sales.xlsx"), null, true),
-				    SalesTerritory_Table = Source{[Item="SalesTerritory",Kind="Table"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(SalesTerritory_Table,{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Group", type text}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Region", "SalesTerritory"}, {"Group", "SalesRegion "}, {"Country", "SalesCountry "}})
-				in
-				    #"Renamed Columns"
+			let
+			    Source = Excel.Workbook(File.Contents(DataFolder & "\AdventureWorks_Sales.xlsx"), null, true),
+			    TerritoryTable = Source{[Item="SalesTerritory",Kind="Table"]}[Data],
+			    ChangedType = Table.TransformColumnTypes(TerritoryTable,{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Group", type text}}),
+			    RenamedColumns = Table.RenameColumns(ChangedType,{{"Region", "SalesTerritory"}, {"Group", "SalesRegion"}, {"Country", "SalesCountry"}})
+			in
+			    RenamedColumns
 
 	annotation PBI_ResultType = Table
-
-	annotation PBI_NavigationStepName = Navigation
-

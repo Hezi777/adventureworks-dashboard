@@ -1,14 +1,17 @@
 table 'Measure Table'
 	lineageTag: ede69223-34c6-484b-ba25-7c7921177393
 
+	/// Mean revenue per order line.
 	measure 'Average Order Value' =
 			
 			[Total Sales] / [Order Count]
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Order Metrics
 		lineageTag: 31aa09d3-b97c-4156-8be0-ec6130d2141e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Net revenue across both sales channels. Base measure for everything in Sales Performance.
 	measure 'Total Sales' =
 			
 			SUM ( Sales[Sales Amount] )
@@ -18,6 +21,7 @@ table 'Measure Table'
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	/// Name of the highest revenue product in the current filter context.
 	measure 'Top Product' =
 			
 			CALCULATE (
@@ -27,6 +31,7 @@ table 'Measure Table'
 		displayFolder: Top Entities
 		lineageTag: 0e08bd40-f5c5-49ad-964d-efdeae511cd4
 
+	/// Revenue minus cost of goods sold.
 	measure 'Total Profit' =
 			
 			SUM ( Sales[Sales Amount] ) - SUM ( Sales[Total Product Cost] )
@@ -36,6 +41,7 @@ table 'Measure Table'
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	/// Year over year revenue growth. Blank when there is no prior year to compare against.
 	measure 'Sales Growth %' =
 			
 			DIVIDE ( [Total Sales] - [Total Sales LY], [Total Sales LY] )
@@ -43,21 +49,17 @@ table 'Measure Table'
 		displayFolder: Sales Performance
 		lineageTag: e79f4175-a0ad-4b81-b603-eca30421e2d8
 
+	/// Total Sales shifted back one year using SAMEPERIODLASTYEAR.
 	measure 'Total Sales LY' =
 			
 			CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Sales Performance
 		lineageTag: c7df8c72-6e71-44a3-b49d-a1212924513d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Gross Profit Margin %' =
-			
-			DIVIDE ( [Total Profit], [Total Sales] )
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Profit Metrics
-		lineageTag: be23f819-e2e9-40b9-a801-4e74b38b449c
-
+	/// Inline SVG sparkline of Order Count by month. See docs/measures.md.
 	measure 'Order Count Sparkline' =
 			
 			VAR LineColour = "#118DFF"
@@ -115,6 +117,7 @@ table 'Measure Table'
 		lineageTag: e0246344-72b0-4928-a300-2ab838d6215c
 		dataCategory: ImageUrl
 
+	/// Inline SVG sparkline of Total Sales by month, returned as an image URL. See docs/measures.md for the shared sparkline pattern.
 	measure 'Total Sales Sparkline' =
 			
 			VAR LineColour = "#118DFF"
@@ -173,6 +176,7 @@ table 'Measure Table'
 		lineageTag: b487c988-8cc3-42b3-97fb-12aa93556d37
 		dataCategory: ImageUrl
 
+	/// Number of sales order lines. Counts rows in the Sales fact, not distinct orders.
 	measure 'Order Count' =
 			
 			COUNTROWS ( Sales )
@@ -180,6 +184,7 @@ table 'Measure Table'
 		displayFolder: Order Metrics
 		lineageTag: ca5edf6c-2fe4-4960-849f-2f49dc98506b
 
+	/// Revenue of the single highest spending customer, ignoring the [Not Applicable] unknown member.
 	measure 'Top Customer Sales' =
 			
 			CALCULATE (
@@ -194,11 +199,13 @@ table 'Measure Table'
 			        [Total Sales]
 			    )
 			)
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Customer Overview
 		lineageTag: 1141e2cb-98d1-4af5-8a45-af2f69e6466f
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Top customer revenue as a share of Total Sales. A concentration risk indicator.
 	measure 'Top Customer Share %' =
 			
 			DIVIDE ( [Top Customer Sales], [Total Sales] )
@@ -206,19 +213,14 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: a7fc14e9-6314-41d2-8cc8-b34aa49a25b4
 
+	/// Blank SVG placeholder used to reserve sparkline space in table visuals. Presentation only.
 	measure 'Empty Sparkline' =
 			
 			"data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30'></svg>"
 		displayFolder: Other
 		lineageTag: 4e215174-f717-422f-91f3-2d3b73c4b68e
 
-	measure 'Sales Growth LY %' =
-			
-			CALCULATE ( [Sales Growth %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
-		formatString: 0.0%;-0.0%;0.0%
-		displayFolder: Sales Performance
-		lineageTag: 353a1ad5-daa7-44af-9cd2-3c49dfc3a9b9
-
+	/// Change in the growth rate itself: this year's growth rate minus last year's. Second derivative, not a revenue delta.
 	measure 'Sales Growth Δ LY' =
 			
 			[Sales Growth %]
@@ -227,6 +229,7 @@ table 'Measure Table'
 		displayFolder: Sales Performance
 		lineageTag: 5d81babb-f722-4495-be47-755f019d3570
 
+	/// Up or down arrow glyph for the Sales Growth delta KPI card. Presentation only.
 	measure 'Sales Growth Δ LY Icon' =
 			
 			IF (
@@ -248,6 +251,7 @@ table 'Measure Table'
 		displayFolder: Sales Performance
 		lineageTag: d6f7c8e7-10a9-463b-b35f-5ef29a51ef21
 
+	/// Total Profit as a share of Total Sales.
 	measure 'Profit Margin %' =
 			
 			DIVIDE ( [Total Profit], [Total Sales] )
@@ -255,15 +259,18 @@ table 'Measure Table'
 		displayFolder: Profit Metrics
 		lineageTag: aaf5a692-3b9d-4f3b-96e7-e4575200489e
 
+	/// Absolute change in profit versus the same period last year.
 	measure 'Total Profit Δ LY' =
 			
 			[Total Profit]
 			    - CALCULATE ( [Total Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Profit Metrics
 		lineageTag: 4966bb11-7c6e-4825-9fc2-cd9848f3ab76
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Up or down arrow glyph for the profit delta KPI card. Presentation only.
 	measure 'Total Profit Δ LY Icon' =
 			
 			IF (
@@ -285,39 +292,33 @@ table 'Measure Table'
 		displayFolder: Profit Metrics
 		lineageTag: 97f07717-419a-40d7-b878-8cb8734abdfb
 
+	/// Distinct customers with at least one order in the current filter context. Excludes the -1 unknown member used by Reseller sales.
 	measure 'Active Customers' =
-			
-			CALCULATE ( DISTINCTCOUNT ( Sales[CustomerKey] ) )
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Sales'[CustomerKey] ),
+			    'Sales'[CustomerKey] <> -1
+			)
 		formatString: 0
 		displayFolder: Customer Overview
 		lineageTag: ef6c7e36-97f2-4db1-8a55-d97535bd799d
 
-	measure 'First Order Date' =
-			
-			CALCULATE (
-			    MIN ( 'Sales'[OrderDateKey] ),
-			    FILTER ( ALL ( 'Sales' ), 'Sales'[CustomerKey] = MAX ( 'Sales'[CustomerKey] ) )
-			)
-		formatString: 0
-		displayFolder: Customer Overview
-		lineageTag: 8a6f5780-b694-4a55-a16f-e4e012ac3dc7
-
+	/// Customers whose first ever order falls inside the current date filter. Counts the Customer dimension, not the fact, so a customer is new exactly once.
 	measure 'New Customers' =
-			
 			CALCULATE (
 			    COUNTROWS ( 'Customer' ),
 			    FILTER (
 			        'Customer',
-			        'Customer'[First Order Date] >= MIN ( 'Date'[Date] )
+			        'Customer'[CustomerKey] <> -1
+			            && 'Customer'[First Order Date] >= MIN ( 'Date'[Date] )
 			            && 'Customer'[First Order Date] <= MAX ( 'Date'[Date] )
 			    )
 			)
-		formatString: 0.0
+		formatString: 0
 		displayFolder: Customer Overview
 		lineageTag: 2aa2672f-0684-4ce9-b998-1d05e9bb9d4f
 
+	/// New Customers for the same period one year earlier.
 	measure 'New Customers LY' =
-			
 			VAR PrevStartDate =
 			    MINX ( DATEADD ( 'Date'[Date], -1, YEAR ), 'Date'[Date] )
 			VAR PrevEndDate =
@@ -327,7 +328,8 @@ table 'Measure Table'
 			        COUNTROWS ( 'Customer' ),
 			        FILTER (
 			            'Customer',
-			            'Customer'[First Order Date] >= PrevStartDate
+			            'Customer'[CustomerKey] <> -1
+			                && 'Customer'[First Order Date] >= PrevStartDate
 			                && 'Customer'[First Order Date] <= PrevEndDate
 			        )
 			    )
@@ -335,6 +337,7 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: d4513670-e098-4d59-b2f3-a62f60738e22
 
+	/// Up or down arrow glyph for the new customer KPI card. Presentation only.
 	measure 'New Customers Δ LY Icon' =
 			
 			IF (
@@ -356,13 +359,15 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: e5083a59-0266-4c7f-91fc-64f645603f5d
 
+	/// Change in new customer acquisition versus the same period last year.
 	measure 'New Customers Δ LY' =
 			
 			[New Customers] - [New Customers LY]
-		formatString: 0.0
+		formatString: 0
 		displayFolder: Customer Overview
 		lineageTag: 3738a846-5cf5-49ea-a737-97a3dde404d0
 
+	/// Total Sales divided by Active Customers.
 	measure 'Avg Revenue per Customer' =
 			
 			DIVIDE ( [Total Sales], [Active Customers] )
@@ -372,6 +377,7 @@ table 'Measure Table'
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	/// New Customers as a share of Active Customers.
 	measure 'New Customers Share %' =
 			
 			DIVIDE ( [New Customers], [Active Customers] )
@@ -379,14 +385,17 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: 07df09cf-d021-4008-8fd9-28c8976ab943
 
+	/// Average revenue per customer for the same period last year.
 	measure 'Avg Revenue per Customer LY' =
 			
 			CALCULATE ( [Avg Revenue per Customer], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Customer Revenue
 		lineageTag: 0fe1f5bf-4a56-41c4-bb3d-2ca2de24d7dc
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Percentage change in average revenue per customer versus last year.
 	measure 'Avg Revenue per Customer Δ LY' =
 			
 			DIVIDE (
@@ -397,6 +406,7 @@ table 'Measure Table'
 		displayFolder: Customer Revenue
 		lineageTag: efc690fc-e06f-4376-8ccf-deadbee21b75
 
+	/// Up or down arrow glyph for the revenue per customer KPI card. Presentation only.
 	measure 'Avg Revenue per Customer Δ LY Icon' =
 			
 			IF (
@@ -418,6 +428,7 @@ table 'Measure Table'
 		displayFolder: Customer Revenue
 		lineageTag: 19366d62-71d6-416a-a020-6be01562728a
 
+	/// Mean number of order lines per active customer.
 	measure 'Orders per Customer' =
 			
 			DIVIDE ( [Order Count], [Active Customers] )
@@ -425,6 +436,7 @@ table 'Measure Table'
 		displayFolder: Order Metrics
 		lineageTag: 831ae887-dbf4-4470-a604-601041f1431a
 
+	/// Inline SVG sparkline of Active Customers by month. See docs/measures.md.
 	measure 'Active Customers Sparkline' =
 			
 			VAR LineColour = "#118DFF"
@@ -481,6 +493,7 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: 1cbd40e0-3ff1-42be-a041-21a826dacedc
 
+	/// Inline SVG sparkline of Orders per Customer by month. See docs/measures.md.
 	measure 'Orders per Customer Sparkline' =
 			
 			VAR LineColour = "#118DFF"
@@ -537,15 +550,19 @@ table 'Measure Table'
 		displayFolder: Order Metrics
 		lineageTag: 33d4c143-27a2-4c86-b80c-c62e131fddad
 
+	/// Distinct customers in the Customer dimension. Excludes the -1 unknown member.
 	measure 'Customer Count' =
-			
-			DISTINCTCOUNT ( Customer[CustomerKey] )
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Customer'[CustomerKey] ),
+			    'Customer'[CustomerKey] <> -1
+			)
 		formatString: 0
 		displayFolder: Customer Overview
 		lineageTag: be998f76-48c0-4edd-a7b8-72d3854ff135
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
+	/// Flag returning 1 for the age group with the most customers. Used for conditional formatting.
 	measure 'Is Max Age Group by Customer Count' =
 			
 			IF (
@@ -561,6 +578,7 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: 1f36c761-303c-4c9b-8a77-3be92e2c9379
 
+	/// Returns 1. Used as a fixed axis or bar length in layout visuals. Presentation only.
 	measure 'Constant One' =
 			
 			1
@@ -568,6 +586,7 @@ table 'Measure Table'
 		displayFolder: Other
 		lineageTag: e05e75bd-2076-49e8-89d6-f9e1e1df21fa
 
+	/// Flag returning 1 for the highest revenue customer. Used for conditional formatting.
 	measure 'Is Top Customer' =
 			
 			IF ( RANKX ( ALL ( Customer ), [Total Sales] ) = 1, 1, 0 )
@@ -575,6 +594,7 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: 24d1a739-a8a3-4da2-9da6-d31955fbb50a
 
+	/// Returns BLANK. Used to reserve a slot in a visual. Presentation only.
 	measure 'Placeholder Label' =
 			
 			BLANK ()
@@ -582,6 +602,7 @@ table 'Measure Table'
 		displayFolder: Other
 		lineageTag: 0c9e5b82-2bbb-49df-9862-1d7b284a8899
 
+	/// Customer Count in context as a share of all customers.
 	measure 'Customer Share %' =
 			
 			DIVIDE ( [Customer Count], CALCULATE ( [Customer Count], ALL ( 'Customer' ) ) )
@@ -589,6 +610,7 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: 49c303c2-b4d1-44aa-8a0b-1a1aa58a52f4
 
+	/// Active Customers minus New Customers.
 	measure 'Returning Customers' =
 			
 			[Active Customers] - [New Customers]
@@ -596,6 +618,7 @@ table 'Measure Table'
 		displayFolder: Customer Overview
 		lineageTag: d8760551-2915-4198-85e3-79541a67f1c2
 
+	/// Total Sales only for the highest selling week, blank otherwise. Drives the peak marker on the trend chart.
 	measure 'Max Marker Sales' =
 			
 			VAR _Sales = [Total Sales]
@@ -603,11 +626,13 @@ table 'Measure Table'
 			    MAXX ( ALL ( 'Date'[Week Of Year] ), [Total Sales] )
 			RETURN
 			    IF ( _Sales = _MaxOverallSales, _MaxOverallSales, BLANK () )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Min Max Markers
 		lineageTag: a39b5da0-3436-4f58-89c6-2cb6fefba677
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Offset copy of Max Marker Sales used to position the peak data label above the marker.
 	measure 'Max Marker Sales 2' =
 			
 			VAR _Sales = [Total Sales]
@@ -615,11 +640,13 @@ table 'Measure Table'
 			    MAXX ( ALL ( 'Date'[Week Of Year] ), [Total Sales] )
 			RETURN
 			    IF ( _Sales = _MaxOverallSales, _MaxOverallSales + 100000, BLANK () )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Min Max Markers
 		lineageTag: 9ffa2082-29ec-4d29-b4f3-75554d89878c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Total Sales only for the lowest selling week, blank otherwise. Drives the trough marker on the trend chart.
 	measure 'Min Marker Sales' =
 			
 			VAR _Sales = [Total Sales]
@@ -627,11 +654,13 @@ table 'Measure Table'
 			    MINX ( ALL ( 'Date'[Week Of Year] ), [Total Sales] )
 			RETURN
 			    IF ( _Sales = _MinOverallSales, _MinOverallSales, BLANK () )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Min Max Markers
 		lineageTag: 6b6becd5-08e0-4200-8bf8-cb9b2afcb026
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Offset copy of Min Marker Sales used to position the trough data label below the marker.
 	measure 'Min Marker Sales 2' =
 			
 			VAR _Sales = [Total Sales]
@@ -639,11 +668,13 @@ table 'Measure Table'
 			    MINX ( ALL ( 'Date'[Week Of Year] ), [Total Sales] )
 			RETURN
 			    IF ( [Total Sales] = _MinOverallSales, _MinOverallSales - 100000, BLANK () )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
 		displayFolder: Min Max Markers
 		lineageTag: 0eb61d1d-7af1-4dd9-9493-88bc9a1350d8
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Mean weekly revenue over the weeks in the current filter context.
 	measure 'Avg Week Sales' =
 			
 			AVERAGEX ( VALUES ( 'Date'[Week Of Year] ), [Total Sales] )
@@ -653,21 +684,7 @@ table 'Measure Table'
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
-	measure 'YoY Growth %' =
-			
-			VAR CurrSales =
-			    CALCULATE(SUM(Sales[Sales Amount]))
-			VAR PrevSales =
-			    CALCULATE(
-			        SUM(Sales[Sales Amount]),
-			        SAMEPERIODLASTYEAR('Date'[Date])
-			    )
-			RETURN
-			    DIVIDE(CurrSales - PrevSales, PrevSales)
-		formatString: 0%;-0%;0%
-		displayFolder: Sales Performance
-		lineageTag: d15c2ac1-e539-46d5-b5c9-ea0bcadba25a
-
+	/// Name of the month with the highest revenue in the current filter context.
 	measure 'Highest Performing Month' =
 			
 			VAR SummaryTable =
@@ -683,6 +700,7 @@ table 'Measure Table'
 		displayFolder: Sales Performance
 		lineageTag: ae1f1068-04a9-46ee-b074-4ecedbcf2d1e
 
+	/// Name of the highest revenue month in the prior year period.
 	measure 'Highest Performing Month LY' = ```
 			
 			VAR LastYearTable =
@@ -703,6 +721,7 @@ table 'Measure Table'
 		displayFolder: Sales Performance
 		lineageTag: 51053693-73b4-4dd3-84ae-6d782e1bbd2b
 
+	/// Growth rate achieved in the prior year period, for comparison against the current growth rate.
 	measure 'YoY Growth % LY' = ```
 			
 			VAR CurrSalesLY =
@@ -725,19 +744,21 @@ table 'Measure Table'
 		displayFolder: Sales Performance
 		lineageTag: ae0acde5-c4d5-4060-ac04-c1ea3e7b078f
 
+	/// Name of the highest revenue sales region in the current filter context.
 	measure 'Top Region by Sales' = ```
 			
 			CALCULATE (
-			    SELECTEDVALUE (SalesTerritory[SalesRegion ] ),
+			    SELECTEDVALUE (SalesTerritory[SalesRegion] ),
 			    TOPN (
 			        1,
-			        VALUES ( SalesTerritory[SalesRegion ] ),
+			        VALUES ( SalesTerritory[SalesRegion] ),
 			        [Total Sales],
 			        DESC
 			    )
 			)
 			
 			```
+		displayFolder: Top Entities
 		lineageTag: b90a0b02-b7e6-42a7-a892-93c1950857a1
 
 	partition 'Measure Table' = m
