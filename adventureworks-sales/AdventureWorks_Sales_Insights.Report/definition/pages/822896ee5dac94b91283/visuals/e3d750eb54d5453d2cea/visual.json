@@ -23,11 +23,11 @@
                       "Entity": "SalesTerritory"
                     }
                   },
-                  "Property": "SalesCountry "
+                  "Property": "SalesCountry"
                 }
               },
-              "queryRef": "SalesTerritory.SalesCountry ",
-              "nativeQueryRef": "SalesCountry ",
+              "queryRef": "SalesTerritory.SalesCountry",
+              "nativeQueryRef": "SalesCountry",
               "active": true
             }
           ]

@@ -23,11 +23,11 @@
                       "Entity": "SalesTerritory"
                     }
                   },
-                  "Property": "SalesRegion "
+                  "Property": "SalesRegion"
                 }
               },
-              "queryRef": "SalesTerritory.SalesRegion ",
-              "nativeQueryRef": "SalesRegion ",
+              "queryRef": "SalesTerritory.SalesRegion",
+              "nativeQueryRef": "SalesRegion",
               "active": true
             }
           ]
@@ -231,7 +231,7 @@
                 "Entity": "SalesTerritory"
               }
             },
-            "Property": "SalesRegion "
+            "Property": "SalesRegion"
           }
         },
         "type": "Categorical",
@@ -256,7 +256,7 @@
                             "Source": "s"
                           }
                         },
-                        "Property": "SalesRegion "
+                        "Property": "SalesRegion"
                       }
                     }
                   ],

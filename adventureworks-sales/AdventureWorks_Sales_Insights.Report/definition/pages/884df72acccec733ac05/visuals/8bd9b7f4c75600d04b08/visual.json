@@ -469,7 +469,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "Fake Label"
+                  "Property": "Placeholder Label"
                 }
               }
             }
@@ -497,7 +497,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "Fake Label"
+                  "Property": "Placeholder Label"
                 }
               }
             }
@@ -1202,7 +1202,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "EmptySparkline"
+                  "Property": "Empty Sparkline"
                 }
               }
             }
@@ -1263,7 +1263,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "EmptySparkline"
+                  "Property": "Empty Sparkline"
                 }
               }
             }
@@ -1317,7 +1317,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "EmptySparkline"
+                  "Property": "Empty Sparkline"
                 }
               }
             }
@@ -1371,7 +1371,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "EmptySparkline"
+                  "Property": "Empty Sparkline"
                 }
               }
             }

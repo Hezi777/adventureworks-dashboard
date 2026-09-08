@@ -23,11 +23,11 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Fiscal Year"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Date.Fiscal Year",
-              "nativeQueryRef": "Fiscal Year",
+              "queryRef": "Date.Year",
+              "nativeQueryRef": "Year",
               "active": true
             }
           ]
@@ -67,7 +67,7 @@
                 "Entity": "Date"
               }
             },
-            "Property": "Fiscal Year"
+            "Property": "Year"
           }
         },
         "type": "Categorical",
@@ -94,7 +94,7 @@
                                 "Source": "d"
                               }
                             },
-                            "Property": "Fiscal Year"
+                            "Property": "Year"
                           }
                         }
                       ],

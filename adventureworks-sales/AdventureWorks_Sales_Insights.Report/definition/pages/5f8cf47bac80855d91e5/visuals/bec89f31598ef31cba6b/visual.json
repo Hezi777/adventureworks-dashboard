@@ -23,11 +23,11 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Fiscal Quarter"
+                  "Property": "Quarter"
                 }
               },
-              "queryRef": "Date.Fiscal Quarter",
-              "nativeQueryRef": "Fiscal Quarter"
+              "queryRef": "Date.Quarter",
+              "nativeQueryRef": "Quarter"
             }
           ]
         }
@@ -278,7 +278,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "Fiscal Quarter"
+                              "Property": "Quarter"
                             }
                           }
                         ],

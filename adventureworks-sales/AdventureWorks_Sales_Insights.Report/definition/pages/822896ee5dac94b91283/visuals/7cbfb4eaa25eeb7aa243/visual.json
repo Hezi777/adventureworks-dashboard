@@ -51,11 +51,11 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "YoY Growth %"
+                  "Property": "Sales Growth %"
                 }
               },
-              "queryRef": "Measure Table.YoY Growth %",
-              "nativeQueryRef": "YoY Growth %"
+              "queryRef": "Measure Table.Sales Growth %",
+              "nativeQueryRef": "Sales Growth %"
             },
             {
               "field": {
@@ -385,7 +385,7 @@
                 }
               }
             ],
-            "metadata": "Measure Table.YoY Growth %",
+            "metadata": "Measure Table.Sales Growth %",
             "id": "field-0e7dc488-adbf-cdfe-c493-2f213e7e5582",
             "order": 0
           }
@@ -456,7 +456,7 @@
                 }
               }
             ],
-            "metadata": "Measure Table.YoY Growth %",
+            "metadata": "Measure Table.Sales Growth %",
             "id": "field-40836e98-9ab7-f73e-75ce-487e97eaf74a",
             "order": 0
           }
@@ -572,7 +572,7 @@
             }
           },
           "selector": {
-            "metadata": "Measure Table.YoY Growth %"
+            "metadata": "Measure Table.Sales Growth %"
           }
         },
         {
@@ -709,7 +709,7 @@
             }
           },
           "selector": {
-            "metadata": "Measure Table.YoY Growth %"
+            "metadata": "Measure Table.Sales Growth %"
           }
         },
         {
@@ -832,7 +832,7 @@
             }
           },
           "selector": {
-            "metadata": "Measure Table.YoY Growth %",
+            "metadata": "Measure Table.Sales Growth %",
             "id": "field-40836e98-9ab7-f73e-75ce-487e97eaf74a"
           }
         },
@@ -932,7 +932,7 @@
             }
           },
           "selector": {
-            "metadata": "Measure Table.YoY Growth %",
+            "metadata": "Measure Table.Sales Growth %",
             "id": "field-40836e98-9ab7-f73e-75ce-487e97eaf74a"
           }
         },
@@ -1061,7 +1061,7 @@
                 }
               }
             ],
-            "metadata": "Measure Table.YoY Growth %",
+            "metadata": "Measure Table.Sales Growth %",
             "id": "field-40836e98-9ab7-f73e-75ce-487e97eaf74a"
           }
         }
@@ -1237,7 +1237,7 @@
             }
           },
           "selector": {
-            "metadata": "Measure Table.YoY Growth %"
+            "metadata": "Measure Table.Sales Growth %"
           }
         },
         {

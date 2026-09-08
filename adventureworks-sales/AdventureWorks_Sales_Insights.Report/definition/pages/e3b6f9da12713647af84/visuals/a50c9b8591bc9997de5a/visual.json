@@ -283,7 +283,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "New Customer Δ LY"
+                  "Property": "New Customers Δ LY"
                 }
               }
             }
@@ -752,7 +752,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "EmptySparkline"
+                  "Property": "Empty Sparkline"
                 }
               }
             }
@@ -806,7 +806,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "EmptySparkline"
+                  "Property": "Empty Sparkline"
                 }
               }
             }
@@ -848,7 +848,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "New Customer Δ LY Icon"
+                  "Property": "New Customers Δ LY Icon"
                 }
               }
             }
@@ -895,7 +895,7 @@
                       "Entity": "Measure Table"
                     }
                   },
-                  "Property": "New Customer Δ LY Icon"
+                  "Property": "New Customers Δ LY Icon"
                 }
               }
             },
@@ -916,7 +916,7 @@
                                       "Entity": "Measure Table"
                                     }
                                   },
-                                  "Property": "New Customer Δ LY"
+                                  "Property": "New Customers Δ LY"
                                 }
                               },
                               "Right": {
@@ -943,7 +943,7 @@
                                       "Entity": "Measure Table"
                                     }
                                   },
-                                  "Property": "New Customer Δ LY"
+                                  "Property": "New Customers Δ LY"
                                 }
                               },
                               "Right": {
