@@ -1,5 +1,0 @@
-/// Folder containing the source workbook. Change this one value to relocate the project.
-expression DataFolder = "C:\Users\Hen\Documents\Projects\Active\Personal\adventureworks-dashboard\adventureworks-sales\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 905a456a-87ba-4338-9d73-578b170338ac
-
-	annotation PBI_ResultType = Text

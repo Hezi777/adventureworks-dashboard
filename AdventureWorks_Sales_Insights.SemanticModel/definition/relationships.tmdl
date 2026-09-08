@@ -1,0 +1,30 @@
+relationship rel_Sales_Customer
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship rel_Sales_Product
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+
+relationship rel_Sales_SalesTerritory
+	fromColumn: Sales.SalesTerritoryKey
+	toColumn: SalesTerritory.SalesTerritoryKey
+
+relationship rel_Sales_Reseller
+	fromColumn: Sales.ResellerKey
+	toColumn: Reseller.ResellerKey
+
+relationship rel_Sales_OrderDate
+	fromColumn: Sales.OrderDateKey
+	toColumn: Date.DateKey
+
+relationship rel_Sales_DueDate
+	isActive: false
+	fromColumn: Sales.DueDateKey
+	toColumn: Date.DateKey
+
+relationship rel_Sales_ShipDate
+	isActive: false
+	fromColumn: Sales.ShipDateKey
+	toColumn: Date.DateKey
+

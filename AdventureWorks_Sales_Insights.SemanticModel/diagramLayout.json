@@ -1,0 +1,114 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1279.8819303272055
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 48.438500117769721,
+            "y": 2904.73193606528
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "802ebb35-9111-4f85-b1d8-a12865634b23",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 910.01847810837774,
+            "y": 2396.4461935820932
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "23182058-c378-4bd4-8219-d3a2e18f4f11",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 2419.3712580957781
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "42e3f4e9-6040-4be3-9263-004f3ea90027",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 405.98306912891269,
+            "y": 2654.8118853674969
+          },
+          "nodeIndex": "Sales",
+          "nodeLineageTag": "d372c74d-e86c-473f-a53d-4abf289aa3e5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 411.42250817119543,
+            "y": 2343.4190472701666
+          },
+          "nodeIndex": "SalesTerritory",
+          "nodeLineageTag": "00603cee-5fd2-4eae-9fe5-09f956048451",
+          "size": {
+            "height": 185,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1490.4411861294739,
+            "y": 2404.5214605928345
+          },
+          "nodeIndex": "Measure Table",
+          "nodeLineageTag": "ede69223-34c6-484b-ba25-7c7921177393",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 6,
+          "expandedHeight": 104
+        },
+        {
+          "location": {
+            "x": 1774.4411861294739,
+            "y": 1049.7961268209456
+          },
+          "nodeIndex": "Reseller",
+          "nodeLineageTag": "b45ea2fe-b31c-4f88-8e5d-2423349dc74d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234059,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
