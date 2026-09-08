@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "7fb342116de8e8edab80",
+  "position": {
+    "x": 46,
+    "y": 380,
+    "z": 3000,
+    "height": 320,
+    "width": 58,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Nav Bar",
+    "groupMode": "ScaleMode"
+  }
+}

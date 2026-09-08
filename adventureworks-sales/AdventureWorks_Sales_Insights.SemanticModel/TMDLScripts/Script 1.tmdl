@@ -1,0 +1,40 @@
+createOrReplace
+
+    ref table 'Measure Table'
+
+        measure 'Max Marker Profit' =
+            VAR _Profit = [Total Profit]
+            VAR _MaxOverallProfit = MAXX(ALL('Date'[Week Of Year]), [Total Profit])
+            RETURN IF(_Profit = _MaxOverallProfit, _MaxOverallProfit, BLANK())
+        metadata {
+            displayFolder: "Min Max Markers"
+            lineageTag: "a39b5da0-3436-4f58-89c6-2cb6fefba677"
+            annotation.PBI_FormatHint: {"isGeneralNumber": true}
+        }
+
+        measure 'Max Marker Profit 2' =
+            VAR _Profit = [Total Profit]
+            VAR _MaxOverallProfit = MAXX(ALL('Date'[Week Of Year]), [Total Profit])
+            RETURN IF(_Profit = _MaxOverallProfit, _MaxOverallProfit + 100000, BLANK())
+        metadata {
+            displayFolder: "Min Max Markers"
+            lineageTag: "a39b5da0-3436-4f58-89c6-2cb6fefba677"
+        }
+
+        measure 'Min Marker Profit' =
+            VAR _Profit = [Total Profit]
+            VAR _MinOverallProfit = MINX(ALL('Date'[Week Of Year]), [Total Profit])
+            RETURN IF(_Profit = _MinOverallProfit, _MinOverallProfit, BLANK())
+        metadata {
+            displayFolder: "Min Max Markers"
+            lineageTag: "a39b5da0-3436-4f58-89c6-2cb6fefba677"
+        }
+
+        measure 'Min Marker Profit 2' =
+            VAR _Profit = [Total Profit]
+            VAR _MinOverallProfit = MINX(ALL('Date'[Week Of Year]), [Total Profit])
+            RETURN IF(_Profit = _MinOverallProfit, _MinOverallProfit - 100000, BLANK())
+        metadata {
+            displayFolder: "Min Max Markers"
+            lineageTag: "a39b5da0-3436-4f58-89c6-2cb6fefba677"
+        }

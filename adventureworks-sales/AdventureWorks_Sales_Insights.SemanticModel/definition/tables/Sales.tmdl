@@ -1,0 +1,181 @@
+table Sales
+	lineageTag: d372c74d-e86c-473f-a53d-4abf289aa3e5
+
+	column SalesOrderLineKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ccc771e-1958-4fff-9697-66b8ad2ce2e3
+		summarizeBy: count
+		sourceColumn: SalesOrderLineKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResellerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 920b5050-c691-43db-bb56-7d2141dedf62
+		summarizeBy: count
+		sourceColumn: ResellerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 106b324f-e210-49fa-adad-869c1dc432b4
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 139a5067-ff2b-46b8-9235-b0256a6e9bcc
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 38bc4d96-f8da-4e44-bb65-032300f37c55
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dd85930-6a7d-4f03-8ccc-38a29882ce43
+		summarizeBy: count
+		sourceColumn: DueDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9663fe22-a807-4153-afa2-24d0cf2fe4ff
+		summarizeBy: count
+		sourceColumn: ShipDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d50eb31-4d08-45fe-a1ac-a650e610506d
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b5b8a36-00f6-4870-a3a4-86b550e7663f
+		summarizeBy: sum
+		sourceColumn: Order Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: d317fc91-86a2-4d0a-84f8-2b387027838b
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Extended Amount'
+		dataType: double
+		lineageTag: cc659d13-858a-4588-8eba-43a0fbec2f29
+		summarizeBy: sum
+		sourceColumn: Extended Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unit Price Discount Pct'
+		dataType: int64
+		formatString: 0
+		lineageTag: bf08f381-9b93-45f1-8e7f-5080055c37ec
+		summarizeBy: sum
+		sourceColumn: Unit Price Discount Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Standard Cost'
+		dataType: double
+		lineageTag: 457d0ea6-fcec-417e-bac2-3b0c0b7b1ab2
+		summarizeBy: sum
+		sourceColumn: Product Standard Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Product Cost'
+		dataType: double
+		lineageTag: 205345b6-7b67-47a3-b625-5f9396843ce7
+		summarizeBy: sum
+		sourceColumn: Total Product Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Amount'
+		dataType: double
+		lineageTag: 9221bfd9-4485-4e75-b236-206ac1b1e639
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7c293078-70c0-4033-af17-4787889a305a
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 6f2584fa-99c9-4046-a35b-205cc0f7a2ac
+			defaultHierarchy: LocalDateTable_07ac1d70-5b8a-41ab-bbaf-0c907eeefcd8.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Hen\Documents\Projects\PowerBI\AdventureWorks Sales\AdventureWorks Sales.xlsx"), null, true),
+				    Sales_Table = Source{[Item="Sales",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Sales_Table,{{"SalesOrderLineKey", Int64.Type}, {"ResellerKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"OrderDateKey", Int64.Type}, {"DueDateKey", Int64.Type}, {"ShipDateKey", Int64.Type}, {"SalesTerritoryKey", Int64.Type}, {"Order Quantity", Int64.Type}, {"Unit Price", type number}, {"Extended Amount", type number}, {"Unit Price Discount Pct", Int64.Type}, {"Product Standard Cost", type number}, {"Total Product Cost", type number}, {"Sales Amount", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Year", each Number.IntegerDivide([OrderDateKey], 10000)),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Month", each Number.IntegerDivide(Number.Mod([OrderDateKey], 10000), 100)),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "Day", each Number.Mod([OrderDateKey], 100)),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "OrderDate", each #date([Year], [Month], [Day])),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom3",{"Year", "Month", "Day"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([CustomerKey] <> -1))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

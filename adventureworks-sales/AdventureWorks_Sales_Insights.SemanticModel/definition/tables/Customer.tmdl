@@ -1,0 +1,121 @@
+table Customer
+	lineageTag: 802ebb35-9111-4f85-b1d8-a12865634b23
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 27dc6861-593e-400f-b070-286a4ee98ff3
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 52d8edd9-8650-4e85-87d9-208c20705f94
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: 083d8393-9dbf-4dc3-937e-cd45fab8680c
+		summarizeBy: none
+		sourceColumn: Customer
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e491c312-a3cf-4ee3-b65c-576600b93c77
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State-Province
+		dataType: string
+		lineageTag: feeae973-8a68-4012-b9a9-5ece13ff6091
+		summarizeBy: none
+		sourceColumn: State-Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country-Region
+		dataType: string
+		lineageTag: 6fe67703-5dd5-4ec4-a319-e688a50a3ae5
+		summarizeBy: none
+		sourceColumn: Country-Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: b4faa6e2-8977-4186-8c8c-921694ec597b
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Order Date' =
+			
+			CALCULATE (
+			    MIN ( 'Date'[Date] ),
+			    FILTER (
+			        'Sales',
+			        'Sales'[CustomerKey] = 'Customer'[CustomerKey]
+			    )
+			)
+		formatString: Short Date
+		lineageTag: d3d6738f-fec2-4adb-a8dd-e81771f8d3e4
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: a002144a-fa1d-4ccc-9263-95500c165215
+			defaultHierarchy: LocalDateTable_c5e72cfa-7f85-4cff-a195-ed4b113f32bd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 64c123f4-f4ca-4a55-a589-031634ecb14c
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: string
+		lineageTag: d26cc04c-08f8-4ba3-b9f5-12ea8ae34f61
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 9a45c56c-a30d-46c6-a3eb-e74bfc2fe3c5
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Hen\Documents\Projects\PowerBI\AdventureWorks Sales\AdventureWorks Sales.xlsx"), null, true),
+				    Customer_Table = Source{[Item="Customer",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Customer_Table,{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",1)
+				in
+				    #"Removed Top Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

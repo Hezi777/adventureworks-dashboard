@@ -1,0 +1,267 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.101",
+        "report": "2.0.101",
+        "page": "1.3.101"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Adventure_Works_Dashboard7839051625657779.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.101",
+        "report": "2.0.101",
+        "page": "1.3.101"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "charticulatorVisualCommunity_EDITOR"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Adventure_Works_Dashboard7839051625657779.json",
+          "path": "Adventure_Works_Dashboard7839051625657779.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Customer_Insights_Hover_Icon0709534780626172.png",
+          "path": "Customer_Insights_Hover_Icon0709534780626172.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Hover_Icon18588937894966695.png",
+          "path": "Customer_Insights_Hover_Icon18588937894966695.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Hover_Icon28103084239887777.png",
+          "path": "Customer_Insights_Hover_Icon28103084239887777.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Hover_Icon3235437618099186.svg",
+          "path": "Customer_Insights_Hover_Icon3235437618099186.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Hover_Icon581035424919018.svg",
+          "path": "Customer_Insights_Hover_Icon581035424919018.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Icon10641901152845235.svg",
+          "path": "Customer_Insights_Icon10641901152845235.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Icon6002206729999968.svg",
+          "path": "Customer_Insights_Icon6002206729999968.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Insights_Icon9732263256441105.png",
+          "path": "Customer_Insights_Icon9732263256441105.png",
+          "type": "Image"
+        },
+        {
+          "name": "DashboardBG_Final08233640704671952.png",
+          "path": "DashboardBG_Final08233640704671952.png",
+          "type": "Image"
+        },
+        {
+          "name": "DashboardBG_Final4789399599178742.png",
+          "path": "DashboardBG_Final4789399599178742.png",
+          "type": "Image"
+        },
+        {
+          "name": "DashboardBG_Final6298189233914583.png",
+          "path": "DashboardBG_Final6298189233914583.png",
+          "type": "Image"
+        },
+        {
+          "name": "DashboardBG_Final8490452642686622.png",
+          "path": "DashboardBG_Final8490452642686622.png",
+          "type": "Image"
+        },
+        {
+          "name": "Geo_Icon_Hover6225087243147668.svg",
+          "path": "Geo_Icon_Hover6225087243147668.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Geo_Icon_Hover6875818223957606.svg",
+          "path": "Geo_Icon_Hover6875818223957606.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Geo_Icon_Hover8931773406134205.svg",
+          "path": "Geo_Icon_Hover8931773406134205.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Geo_Icon938266459374445.svg",
+          "path": "Geo_Icon938266459374445.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Hover_Icon03444233340742864.svg",
+          "path": "Overview_Page_Hover_Icon03444233340742864.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Hover_Icon060848803824350095.png",
+          "path": "Overview_Page_Hover_Icon060848803824350095.png",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Hover_Icon15329076264853436.png",
+          "path": "Overview_Page_Hover_Icon15329076264853436.png",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Hover_Icon5343637465990337.svg",
+          "path": "Overview_Page_Hover_Icon5343637465990337.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Hover_Icon7294889648790388.png",
+          "path": "Overview_Page_Hover_Icon7294889648790388.png",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Icon28177558152708115.svg",
+          "path": "Overview_Page_Icon28177558152708115.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Overview_Page_Icon28605658414681245.png",
+          "path": "Overview_Page_Icon28605658414681245.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Insights_Hover_Icon42604267113241534.png",
+          "path": "Product_Insights_Hover_Icon42604267113241534.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Insights_Hover_Icon8633411266696084.png",
+          "path": "Product_Insights_Hover_Icon8633411266696084.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Insights_Hover_Icon9723651422072006.png",
+          "path": "Product_Insights_Hover_Icon9723651422072006.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Insights_Icon9249905814401417.png",
+          "path": "Product_Insights_Icon9249905814401417.png",
+          "type": "Image"
+        },
+        {
+          "name": "Slide_16_9_-_13907948686160865.png",
+          "path": "Slide_16_9_-_13907948686160865.png",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Hover_Icon12615153388904554.svg",
+          "path": "Time_Trend_Hover_Icon12615153388904554.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Hover_Icon31909022251509367.svg",
+          "path": "Time_Trend_Hover_Icon31909022251509367.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Hover_Icon32187731986730495.png",
+          "path": "Time_Trend_Hover_Icon32187731986730495.png",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Hover_Icon9157364260126539.png",
+          "path": "Time_Trend_Hover_Icon9157364260126539.png",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Hover_Icon9868771645602765.png",
+          "path": "Time_Trend_Hover_Icon9868771645602765.png",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Icon027194675347389397.svg",
+          "path": "Time_Trend_Icon027194675347389397.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Icon7017626673026124.svg",
+          "path": "Time_Trend_Icon7017626673026124.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Time_Trend_Icon7382368573463234.png",
+          "path": "Time_Trend_Icon7382368573463234.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

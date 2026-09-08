@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "a4b68af394e5f5712a32",
+  "position": {
+    "x": 936.55860349127181,
+    "y": 116.55860349127182,
+    "z": 3000,
+    "height": 293.44139650872819,
+    "width": 332.29426433915211,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure Table"
+                    }
+                  },
+                  "Property": "Top Product"
+                }
+              },
+              "queryRef": "MetricsTable.Top Product",
+              "nativeQueryRef": "Top Product"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

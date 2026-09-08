@@ -1,0 +1,81 @@
+table MonthTable
+	lineageTag: 00e7e4e5-6404-4abe-b1b1-17ea82f05505
+
+	column StartOfMonth
+		formatString: General Date
+		lineageTag: 18bed5e8-028d-49ac-8bdb-54bdf9d9ada2
+		summarizeBy: none
+		sourceColumn: [Start of Month]
+
+		variation Variation
+			isDefault
+			relationship: 2ab10634-5c03-4c20-b31d-6b53a3ea4fa3
+			defaultHierarchy: LocalDateTable_c2786e04-698c-4797-a10e-41e82064dd89.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: ac4b2709-b65b-4082-a948-e13360ab9681
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		formatString: 0
+		lineageTag: dbca89e8-04fb-4d2e-baa9-85c04a3d4d38
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: b8bf944d-9104-49a5-97e8-460df8291ae4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		lineageTag: d3c76a45-8034-40f5-852c-91dbf35c1dce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNumber
+		formatString: 0
+		lineageTag: 95dce907-9453-431e-baf1-4bb342e3c1be
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearMonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MonthTable = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    DISTINCT(
+				        SELECTCOLUMNS(
+				            'Date',
+				            "Start of Month", DATE(YEAR('Date'[Date]), MONTH('Date'[Date]), 1)
+				        )
+				    ),
+				    "Year", YEAR([Start of Month]),
+				    "Month", MONTH([Start of Month]),
+				    "MonthName", FORMAT([Start of Month], "MMMM"),
+				    "MonthYear", FORMAT([Start of Month], "MMM YYYY"),
+				    "YearMonthNumber", YEAR([Start of Month]) * 100 + MONTH([Start of Month])
+				)
+				
+				```
+
+	annotation PBI_Id = 265f1c1ce5634a1dbda8af468d77808a
+

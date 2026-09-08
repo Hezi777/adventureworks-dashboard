@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "ee6b351f3ce4b7d95248",
+  "position": {
+    "x": 210,
+    "y": 160,
+    "z": 8000,
+    "height": 210,
+    "width": 1636,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Kpi Row",
+    "groupMode": "ScaleMode"
+  }
+}

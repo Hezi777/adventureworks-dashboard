@@ -1,0 +1,36 @@
+DEFINE
+    MEASURE 'Measure Table'[Max Marker Profit] =
+        VAR _Profit = [Total Profit]
+        VAR _MaxOverallProfit =
+            MAXX( ALL( 'Date'[Week Of Year] ), [Total Profit] )
+        RETURN
+            IF( _Profit = _MaxOverallProfit, _MaxOverallProfit, BLANK() )
+
+    MEASURE 'Measure Table'[Max Marker Profit 2] =
+        VAR _Profit = [Total Profit]
+        VAR _MaxOverallProfit =
+            MAXX( ALL( 'Date'[Week Of Year] ), [Total Profit] )
+        RETURN
+            IF( _Profit = _MaxOverallProfit, _MaxOverallProfit + 100000, BLANK() )
+
+    MEASURE 'Measure Table'[Min Marker Profit] =
+        VAR _Profit = [Total Profit]
+        VAR _MinOverallProfit =
+            MINX( ALL( 'Date'[Week Of Year] ), [Total Profit] )
+        RETURN
+            IF( _Profit = _MinOverallProfit, _MinOverallProfit, BLANK() )
+
+    MEASURE 'Measure Table'[Min Marker Profit 2] =
+        VAR _Profit = [Total Profit]
+        VAR _MinOverallProfit =
+            MINX( ALL( 'Date'[Week Of Year] ), [Total Profit] )
+        RETURN
+            IF( [Total Profit] = _MinOverallProfit, _MinOverallProfit - 100000, BLANK() )
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        "Max Marker Profit", [Max Marker Profit],
+        "Max Marker Profit 2", [Max Marker Profit 2],
+        "Min Marker Profit", [Min Marker Profit],
+        "Min Marker Profit 2", [Min Marker Profit 2]
+    )
