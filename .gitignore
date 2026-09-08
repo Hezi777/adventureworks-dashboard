@@ -1,7 +1,14 @@
-# Power BI cached/temp files
+# Power BI project local state (per-user, machine-specific)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Power BI cached / temp files
 *.pbix.lock
 *.pbix.bak
-*.pbids          # connection files — may contain server names / credentials
+
+# Connection files: may contain server names or credentials
+*.pbids
 
 # Credentials and connection strings
 *.env
