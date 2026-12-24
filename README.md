@@ -1,60 +1,42 @@
-# AdventureWorks Sales Insights
-
-A personal Power BI report built against the public AdventureWorks sample dataset. It documents a star-schema model, explicit DAX measures, time intelligence and SVG KPI sparklines.
-
----
-
-## Repository structure
-
-```
-.
-├── adventureworks-sales/
-│   ├── AdventureWorks_Sales_Insights.pbix
-│   ├── AdventureWorks_Theme.json
-│   ├── Measures.txt                         ← DAX reference measures
-│   ├── Conditional_Formatting_Colors.txt
-│   ├── data/
-│   │   ├── AdventureWorks_Sales.xlsx
-│   │   └── Budget.xlsx
-│   ├── backgrounds/
-│   │   ├── background.png
-│   │   └── logo.png
-│   ├── nav-bar/                             ← SVG navigation assets
-│   └── screenshots/
-│       ├── overview.png
-│       └── customer_insights.png
-└── README.md
-```
-
----
-
-## Report
-
-<p align="left">
-  <img src="adventureworks-sales/backgrounds/logo.png" alt="AdventureWorks Logo" height="60"/>
+<p align="center">
+  <img src="adventureworks-sales/backgrounds/logo.png" width="88" alt="AdventureWorks report logo">
 </p>
 
-The committed PBIX contains development and older sections alongside newer report canvases. Its stored section inventory is not the final five-page inventory for the current Windows report, so page titles and export order remain pending reconciliation. The navigation asset filenames are also not a verified page list.
+<h1 align="center">AdventureWorks Sales Insights</h1>
 
-Open [`adventureworks-sales/AdventureWorks_Sales_Insights.pbix`](adventureworks-sales/AdventureWorks_Sales_Insights.pbix) in Power BI Desktop.
+<p align="center">
+  A Power BI sales report on a star-schema model, with explicit DAX measures and SVG sparklines.
+</p>
 
-### Screenshots
+![The Overview page: sales, profit, growth and order KPIs with monthly trends and margin by category](adventureworks-sales/screenshots/overview.png)
 
-**Overview**
-![Overview](adventureworks-sales/screenshots/overview.png)
+A practice report on Microsoft's public AdventureWorks data. It answers how sales and profit are moving, which products and regions drive them, and who the customers are.
 
-**Customer Insights**
-![Customer Insights](adventureworks-sales/screenshots/customer_insights.png)
+![The Customer Insights page: active and new customers, top customers, gender and age split](adventureworks-sales/screenshots/customer_insights.png)
 
-## Model and measures
+## Highlights
 
-The stored model diagram contains Sales, Customer, Product, Date and SalesTerritory tables, plus MonthTable and a dedicated Measure Table. The supplied [`Measures.txt`](adventureworks-sales/Measures.txt) includes explicit sales, profit and customer measures, prior-year comparisons and SVG sparklines.
+- **Star schema.** Sales in the middle, with Customer, Product, Date and SalesTerritory around it.
+- **Explicit measures** in a dedicated measure table, not implicit sums.
+- **Time intelligence** for prior-year comparisons and growth.
+- **KPI sparklines** drawn as SVG by DAX.
+- **A custom theme** and navigation bar.
 
-Examples below are copied from that reference file.
+## Open the report
+
+You need [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) on Windows.
+
+```bash
+git clone https://github.com/Hezi777/adventureworks-dashboard.git
+```
+
+Open `adventureworks-sales/AdventureWorks_Sales_Insights.pbix`. If a refresh asks for the source, point it at the files in `adventureworks-sales/data/`.
+
+## Measures
+
+All of them are in [`Measures.txt`](adventureworks-sales/Measures.txt). For example:
 
 ```dax
-Total Sales = SUM(Sales[Sales Amount])
-
 Total Sales LY =
 CALCULATE (
     [Total Sales],
@@ -68,47 +50,20 @@ DIVIDE (
 )
 ```
 
-```dax
-Total Profit =
-SUM ( Sales[Sales Amount] ) - SUM ( Sales[Total Product Cost] )
+## Repository
 
-Gross Profit Margin % =
-DIVIDE ( [Total Profit], [Total Sales] )
+```
+adventureworks-sales/
+  AdventureWorks_Sales_Insights.pbix   the report
+  AdventureWorks_Theme.json            color theme
+  Measures.txt                         DAX reference
+  data/                                sales and budget workbooks
+  backgrounds/, nav-bar/               design assets
+  screenshots/
 ```
 
-The full measure reference includes customer and order metrics, prior-year calculations and SVG sparkline measures.
+The committed file still holds a few older development pages next to the finished ones, and its use of `Budget.xlsx` isn't verified.
 
-## Files and data
+## License
 
-| File | Description |
-|------|-------------|
-| `data/AdventureWorks_Sales.xlsx` | Sales transactions, products, customers, territories, returns |
-| `data/Budget.xlsx` | Supplied budget workbook; integration with the stored report is not verified |
-
-All data is the publicly available [AdventureWorks sample dataset](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) from Microsoft. No real or proprietary data is included.
-
----
-
-## Open locally
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/Hezi777/adventureworks-dashboard.git
-   ```
-
-2. **Open the report**
-   - Open `adventureworks-sales/AdventureWorks_Sales_Insights.pbix` in Power BI Desktop.
-
-3. If prompted, update the source path to the checked-out files under `adventureworks-sales/data/` and refresh. The stored report's use of `Budget.xlsx` needs verification against the current report.
-
----
-
-## 👤 Author
-
-Hen Zrihen
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+[MIT](LICENSE). The data is Microsoft's public [AdventureWorks sample](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure).
