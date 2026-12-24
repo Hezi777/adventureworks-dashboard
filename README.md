@@ -1,11 +1,23 @@
 <p align="center">
-  <img src="adventureworks-sales/backgrounds/logo.png" width="88" alt="AdventureWorks report logo">
+  <img src="adventureworks-sales/backgrounds/logo.png" width="128" alt="AdventureWorks report logo">
 </p>
 
 <h1 align="center">AdventureWorks Sales Insights</h1>
 
 <p align="center">
   A Power BI sales report on a star-schema model, with explicit DAX measures and SVG sparklines.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge" alt="Power BI">
+  <img src="https://img.shields.io/badge/DAX-measures-0B2545?style=for-the-badge" alt="DAX: measures">
+  <img src="https://img.shields.io/github/license/Hezi777/adventureworks-dashboard?style=for-the-badge" alt="MIT license">
+</p>
+
+<p align="center">
+  <a href="#highlights">Highlights</a> ·
+  <a href="#open-the-report">Open the report</a> ·
+  <a href="#measures">Measures</a>
 </p>
 
 ![The Overview page: sales, profit, growth and order KPIs with monthly trends and margin by category](adventureworks-sales/screenshots/overview.png)
